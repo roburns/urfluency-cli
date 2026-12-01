@@ -8,6 +8,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 
 	"github.com/roburns/urfluency-cli/internal/report"
@@ -86,17 +87,33 @@ func writeSafety(w io.Writer, target string, r safety.Report) {
 		fmt.Fprint(w, " (file limit reached; the rest were not read)")
 	}
 	fmt.Fprint(w, "\n\n")
+	// Minor notes never change the verdict, so they are counted and listed
+	// apart from the findings that do: a scanner's own tests can hold dozens
+	// of sample attacks under "No indicators found".
+	var findings, notes []safety.Finding
+	minor := map[string]int{}
+	for _, f := range r.Findings {
+		if f.Note() {
+			notes = append(notes, f)
+			minor[f.Category]++
+		} else {
+			findings = append(findings, f)
+		}
+	}
 	for _, c := range r.Counts {
 		status := "none found"
-		if c.Findings > 0 {
-			status = fmt.Sprintf("%d %s", c.Findings, map[bool]string{true: "indicator", false: "indicators"}[c.Findings == 1])
+		if n := c.Findings - minor[c.Category]; n > 0 {
+			status = fmt.Sprintf("%d %s", n, plural(n, "indicator", "indicators"))
+		}
+		if n := minor[c.Category]; n > 0 {
+			status += fmt.Sprintf(" · %d %s", n, plural(n, "minor note", "minor notes"))
 		}
 		fmt.Fprintf(w, "  %-24s %s\n", c.Title, status)
 	}
-	if len(r.Findings) > 0 {
+	if len(findings) > 0 {
 		fmt.Fprintln(w, "\nFINDINGS")
 	}
-	for _, f := range r.Findings {
+	for _, f := range findings {
 		where := f.Path
 		if f.Line > 0 {
 			where = fmt.Sprintf("%s:%d", f.Path, f.Line)
@@ -107,6 +124,16 @@ func writeSafety(w io.Writer, target string, r safety.Report) {
 		}
 		fmt.Fprintf(w, "    %s\n", f.Why)
 	}
+	if len(notes) > 0 {
+		fmt.Fprintln(w, "\nMINOR NOTES (weak signals that do not change the verdict; --json lists each one)")
+	}
+	for _, g := range groupNotes(notes) {
+		title := g.title
+		if g.count > 1 {
+			title = fmt.Sprintf("%s ×%d", title, g.count)
+		}
+		fmt.Fprintf(w, "  %s\n    at %s\n    %s\n", title, report.TermSafe(g.where()), g.why)
+	}
 	if len(r.Unread) > 0 {
 		fmt.Fprintln(w, "\nNOT READ (too large or unreadable; a file the check cannot read keeps it from saying nothing was found)")
 		for _, p := range r.Unread {
@@ -114,4 +141,54 @@ func writeSafety(w io.Writer, target string, r safety.Report) {
 		}
 	}
 	fmt.Fprintf(w, "\n%s Secrets are reported by type and location, never shown.\n", r.Caveat)
+}
+
+// noteGroup is the minor notes for one rule in one file.
+type noteGroup struct {
+	title, path, why string
+	lines            []int
+	count            int
+}
+
+// groupNotes gathers the notes for a rule in a file into one entry, in the
+// order they were found, so a test file full of sample attacks reads as a few
+// entries rather than dozens.
+func groupNotes(notes []safety.Finding) []*noteGroup {
+	type key struct{ path, rule string }
+	byKey := map[key]*noteGroup{}
+	var groups []*noteGroup
+	for _, f := range notes {
+		k := key{f.Path, f.Rule}
+		g := byKey[k]
+		if g == nil {
+			g = &noteGroup{title: f.Title, path: f.Path, why: f.Why}
+			byKey[k] = g
+			groups = append(groups, g)
+		}
+		g.count++
+		if f.Line > 0 {
+			g.lines = append(g.lines, f.Line)
+		}
+	}
+	return groups
+}
+
+// shownNoteLines is how many line numbers a group of notes names.
+const shownNoteLines = 6
+
+// where is the group's file and its first line numbers.
+func (g *noteGroup) where() string {
+	if len(g.lines) == 0 {
+		return g.path
+	}
+	shown := g.lines[:min(len(g.lines), shownNoteLines)]
+	parts := make([]string, len(shown))
+	for i, n := range shown {
+		parts[i] = strconv.Itoa(n)
+	}
+	where := g.path + ":" + strings.Join(parts, ", ")
+	if more := len(g.lines) - len(shown); more > 0 {
+		where += fmt.Sprintf(" and %d more", more)
+	}
+	return where
 }

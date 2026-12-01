@@ -284,6 +284,11 @@ func codeOf(p, line string) (string, bool) {
 	if strings.HasPrefix(t, "#!") {
 		return line, true
 	}
+	// In Ruby, a line of a here-document can start with #{…}, which runs
+	// what it holds; a comment that starts that way is rare, so it is read.
+	if strings.HasPrefix(t, "#{") && isRuby(p) {
+		return line, true
+	}
 	for _, m := range markers {
 		if len(t) >= len(m) && strings.EqualFold(t[:len(m)], m) {
 			return "", false
@@ -345,7 +350,16 @@ func checkFile(f analysis.File) []Finding {
 	}
 	var out []Finding
 	lines := strings.Split(string(f.Content), "\n")
+	// In a test or example file a match is judged by how it is used there
+	// (testuse.go); the file is lexed only once something matches.
+	where, _ := buildOnly(f.Path)
+	inTests := where == "tests" || where == "example code"
+	var tests *testFile
+	lexed := false
+	offset := 0
 	for i, line := range lines {
+		lineStart := offset
+		offset += len(line) + 1
 		code, ok := line, true
 		if isCode(f.Path) {
 			code, ok = codeOf(f.Path, line)
@@ -371,6 +385,15 @@ func checkFile(f analysis.File) []Finding {
 			if fd.Severity != Low && inPattern(r.re, code) {
 				fd.Severity, fd.Confidence = Low, Weak
 				fd.Why = "Inside a regular expression, which matches text rather than running it; " + strings.ToLower(fd.Why[:1]) + fd.Why[1:]
+			}
+			if inTests && !fd.Note() {
+				if !lexed {
+					tests, lexed = newTestFile(f, where), true
+				}
+				// code is line, or what follows a leading block comment in it.
+				if at := strings.LastIndex(line, code); tests != nil && at >= 0 {
+					fd = tests.place(fd, lineStart+at+m[0], lineStart+at+m[1], code[m[0]:m[1]], line)
+				}
 			}
 			out = append(out, fd)
 		}

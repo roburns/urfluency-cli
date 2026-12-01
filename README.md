@@ -145,8 +145,10 @@ with Git hooks, submodules, symlinks, and LFS off and without your Git
 configuration or credentials, then deleted. The report gives a verdict
 (No indicators found, Review recommended, or High-risk indicators) and a score
 out of 100; it can find indicators but never proves a repository is safe.
-Findings in tests, CI, and container builds count less, since they do not run on
-install. `--json` prints the report as data.
+Findings in CI and container builds count less, since they do not run on
+install. In tests and examples, text a file only holds is a minor note, while a
+reverse shell, or decoded or fetched code, that would run there keeps its full
+severity. `--json` prints the report as data.
 
 The hosted scanner at [urfluency.com/scan](https://urfluency.com/scan) runs the
 same checks in an isolated, disposable machine with no credentials, whose network

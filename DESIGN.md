@@ -1174,7 +1174,26 @@ a printed message is softened only when nothing before the match ends or
 redirects the print. Printed messages, documentation, tests, CI, and container
 builds are lowered, since they do not run on install; HTML is code, not
 documentation. Dependency folders committed to the repository are read,
-softened one level; installed ones are not. The verdict is High-risk indicators for any high-severity
+softened one level; installed ones are not.
+
+In a test or example file a match is judged by how it is used
+(`safety/testuse.go`), in every language the CLI rates. It keeps its severity
+only when the behavior has no innocent use (a reverse shell, or code that is
+decoded or fetched and then run), it is code that runs when the file does and
+not text the file only holds, and it is not aimed at a placeholder address.
+Anything else there is a note, and its reason says how the text is used. A
+scanner's own tests hold attack strings as data; an attacker's test has to run
+them. Telling the two apart needs each language's strings and comments, which
+the check reads with lexers of its own (`safety/regions*.go`) and not with the
+tree-sitter parsers, because it runs in the process that holds a hosted scan's
+token. Three tests keep the lexers honest: `TestLexersAgainstParsers` compares
+them with the real parsers on a folder of real source, the labelled cases in
+`safety/testuse_test.go` list what must stay a note and what must never
+become one, and `FuzzTestFiles` feeds them arbitrary bytes. Each finding's
+`where` says whether it is in tests, examples, CI, or a container build, so a
+report can show those apart from the project's own code.
+
+The verdict is High-risk indicators for any high-severity
 finding of medium or high confidence, Review recommended for any other
 non-note finding, and No indicators found otherwise. The score starts at 100 and
 loses 35, 12, or 4 points per high, medium, or low finding, scaled by confidence
