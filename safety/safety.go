@@ -34,7 +34,7 @@ import (
 )
 
 // Version identifies the rule set; reports carry it so results can be compared.
-const Version = "0.2"
+const Version = "0.3"
 
 // Severity says how bad a behavior is if it is what it looks like.
 type Severity string
@@ -86,6 +86,14 @@ type Finding struct {
 	// carry evidence, so values are not reproduced.
 	Evidence string `json:"evidence,omitempty"`
 	Why      string `json:"why"`
+	// Where says what kind of file the finding is in when it is not the
+	// project's own code: "tests", "examples", "ci", or "container". Empty
+	// for code that runs when someone installs or uses the project. A report
+	// can then show what was found in tests apart from the rest.
+	Where string `json:"where,omitempty"`
+	// placed is set once the test-file analysis (testuse.go) has decided the
+	// finding's severity and reason, so softenOutsideRuntime leaves it alone.
+	placed bool
 }
 
 // Report is the result of a scan.
@@ -274,6 +282,9 @@ func Scan(ctx context.Context, dir string, limits Limits) (Report, error) {
 	r.Findings = append(r.Findings, sec...)
 	for i := range r.Findings {
 		r.Findings[i] = softenDependency(softenOutsideRuntime(r.Findings[i]))
+		if where, ok := buildOnly(r.Findings[i].Path); ok {
+			r.Findings[i].Where = places[where]
+		}
 	}
 
 	sort.SliceStable(r.Findings, func(i, j int) bool {
@@ -361,6 +372,9 @@ func installFile(rel string) bool {
 	return strings.HasSuffix(rel, ".gemspec") || strings.HasPrefix(rel, ".github/workflows/")
 }
 
+// places maps what buildOnly calls a kind of file to Finding.Where.
+var places = map[string]string{"tests": "tests", "example code": "examples", "CI": "ci", "container builds": "container"}
+
 // buildOnly reports files that run in tests, CI, or container builds rather
 // than on the machine of someone installing or running the project.
 func buildOnly(p string) (string, bool) {
@@ -404,11 +418,13 @@ func inDir(p string, names ...string) bool {
 // installs or uses the project. In tests and example code it becomes a note:
 // listed, but not changing the verdict, since scanners' and parsers' tests
 // hold attack strings as data and examples hold demo credentials; an install
-// hook that runs such a file is reported on its own. In CI and container
-// builds it drops one severity, to low confidence.
+// hook that runs such a file is reported on its own. A line rule's match in a
+// source file there, in any language the CLI rates, is placed by how it is
+// used instead (testuse.go) and is left alone here. In CI and container
+// builds a finding drops one severity, to low confidence.
 func softenOutsideRuntime(f Finding) Finding {
 	where, ok := buildOnly(f.Path)
-	if !ok || f.Rule == "safety.executable" {
+	if !ok || f.placed || f.Rule == "safety.executable" {
 		return f
 	}
 	if where == "tests" || where == "example code" {
@@ -464,9 +480,9 @@ func weight(c Confidence) float64 {
 	return 0.3
 }
 
-// note reports a finding too minor to change the verdict: low severity with
-// low confidence. Notes are still listed.
-func note(f Finding) bool { return f.Severity == Low && f.Confidence == Weak }
+// Note reports a finding too minor to change the verdict: low severity with
+// low confidence. Notes are still listed, apart from the findings that count.
+func (f Finding) Note() bool { return f.Severity == Low && f.Confidence == Weak }
 
 // judge turns findings into a verdict and a 0–100 score. Any likely or
 // possible high-severity finding is high risk; any other finding that is not
@@ -482,12 +498,12 @@ func judge(findings []Finding) (string, int) {
 		switch {
 		case f.Severity == High && f.Confidence != Weak:
 			verdict = HighRisk
-		case !note(f) && verdict == NoIndicators:
+		case !f.Note() && verdict == NoIndicators:
 			verdict = ReviewRecommended
 		}
 		if perRule[f.Rule] < 3 {
 			perRule[f.Rule]++
-			if note(f) {
+			if f.Note() {
 				notes += penalty[f.Severity] * weight(f.Confidence)
 			} else {
 				total += penalty[f.Severity] * weight(f.Confidence)

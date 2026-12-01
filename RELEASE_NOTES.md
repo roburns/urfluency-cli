@@ -9,6 +9,14 @@ sums up the release in one line. Each change is a bullet that starts with
 `New:`, `Improved:`, `Fixed:`, or `Security:`, written for people who use the
 CLI rather than for people who work on it.
 
+## v1.10.1 (2026-11-30)
+
+- Security: urfluency check no longer treats everything in a test or example folder as harmless. A reverse shell, or code that is decoded or fetched and then run, keeps its full severity there when it would run: a command in a script, text passed to a shell or to a call such as os.system, child_process.exec, Runtime.exec, or Command::new("sh"), or text the file assigns or writes to a file and then runs. This covers every language the CLI rates: Go, Python, JavaScript, TypeScript, Rust, C, C++, C#, Java, Kotlin, PHP, Ruby, Swift, Dart, shell, and PowerShell. Before, such code was a minor note and the repository could read "No indicators found".
+- Improved: Attack strings that a test only holds as text stay minor notes, as do ordinary setup steps such as piping an installer into a shell, and anything aimed at 127.0.0.1 or an example address. Each of these notes now says how the text is used, for example "held as text, and no call that runs text as a command was found in the file". A file the check cannot read with certainty, such as one with JSX, keeps the older treatment: a minor note without this detail.
+- Improved: The CLI's own tests no longer hold a complete reverse-shell line. Test inputs are put together when a test runs, so the source you download contains no working sample.
+- New: In check --json, each finding in a test, an example, a CI workflow, or a container build says so in a new "where" field, so a report can show what was found in tests apart from what was found in the project's own code.
+- Improved: urfluency check counts minor notes apart from indicators. Each category shows the indicators that decide the verdict, then its minor notes, and the notes are listed under MINOR NOTES, grouped by file and check, with their lines and the reason each one is minor. Before, a project that keeps sample attacks as data in its tests showed dozens of indicators under "No indicators found". check --json is unchanged and still lists every note with its matched line.
+
 ## v1.10.0 (2026-11-17)
 
 Anyone can now contribute a check, and a new check is measured before it can affect a rating.

@@ -1,7 +1,8 @@
 name: Fuzz
 
 # The hosted scanner parses attackers' repositories with tree-sitter, which is
-# C. Nightly, every grammar and analyzer, and the lockfile parsers, are fuzzed,
+# C. Nightly, every grammar and analyzer, the lockfile parsers, and the safety
+# check's own lexers are fuzzed,
 # and then every input the analyzer fuzzer kept is replayed with
 # AddressSanitizer, which fails on memory errors in the C parsers that would
 # otherwise pass silently. The two are separate
@@ -39,6 +40,10 @@ jobs:
       # Lockfiles come from scanned repositories too.
       - name: Fuzz the lockfile parsers
         run: go test -run='^$' -fuzz=FuzzParseLockfile -fuzztime=5m ./vulns
+      # The safety check reads test files with lexers written by hand, in Go,
+      # since it may not use the C parsers. They read attackers' files too.
+      - name: Fuzz the safety check's test-file analysis
+        run: go test -run='^$' -fuzz=FuzzTestFiles -fuzztime=5m ./safety
       - name: Replay the fuzz corpus with AddressSanitizer
         if: success() || failure()
         run: |
@@ -52,5 +57,9 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: fuzz-inputs
-          path: analyzers/fuzz/testdata/fuzz
+          # An input that breaks the safety check can hold attack text: turn
+          # it into a case built from fragments, and do not commit it.
+          path: |
+            analyzers/fuzz/testdata/fuzz
+            safety/testdata/fuzz
           if-no-files-found: ignore

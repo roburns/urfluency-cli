@@ -249,6 +249,22 @@ go vet ./...
 go test -race ./...        # needs a C compiler for tree-sitter
 ```
 
+A change to `safety/` should also survive a short fuzz of the safety check.
+Turn on the pre-commit hook once and it runs before each commit that touches
+that folder, for 20 seconds:
+
+```sh
+git config core.hooksPath .githooks
+```
+
+The safety check reads strings and comments in each language with its own
+small lexers. After changing one, compare them with the real parsers on a
+folder of repositories you have cloned:
+
+```sh
+URFLUENCY_LEXER_CORPUS=~/src go test ./safety -run TestLexersAgainstParsers -v
+```
+
 Keep the change focused on one check or one fix. Follow the conventions in
 [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md): errors are wrapped and returned,
 tests are table-driven, and test fixtures are synthetic. New dependencies need

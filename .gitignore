@@ -11,6 +11,9 @@
 *.test
 coverage.out
 urfluency-report.json
+# Inputs the fuzzer found to break the safety check. They can hold attack
+# text: turn one into a test case built from fragments, never commit it.
+/safety/testdata/fuzz/
 
 # Editors and OS
 .DS_Store
