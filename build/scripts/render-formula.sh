@@ -1,6 +1,6 @@
 #!/bin/sh
 # Renders the Homebrew formula from release archives:
-# scripts/render-formula.sh VERSION ARCHIVE_DIR > urfluency.rb
+# build/scripts/render-formula.sh VERSION ARCHIVE_DIR > urfluency.rb
 set -eu
 version=$1
 dir=$2
@@ -20,4 +20,4 @@ sed -e "s/{{VERSION}}/$version/g" \
   -e "s/{{SHA256_DARWIN_AMD64}}/$darwin_amd64/" \
   -e "s/{{SHA256_LINUX_ARM64}}/$linux_arm64/" \
   -e "s/{{SHA256_LINUX_AMD64}}/$linux_amd64/" \
-  "$(dirname "$0")/../packaging/homebrew/urfluency.rb.tmpl"
+  "$(dirname "$0")/../homebrew/urfluency.rb.tmpl"

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Builds one release archive: scripts/build-release.sh VERSION OUTDIR
+# Builds one release archive: build/scripts/build-release.sh VERSION OUTDIR
 # PACKAGE is what to build, ./cmd/urfluency (the community engine) unless set;
 # the release sets it to the private engine's build, linked by a go.work.
 # EXPECT_ENGINE, when set, is checked against urfluency version.
@@ -14,8 +14,8 @@
 set -eu
 version=$1
 out=$2
-# The pinned image is in scripts/release/Dockerfile, where Dependabot sees it.
-image=$(sed -n 's/^FROM //p' "$(dirname "$0")/release/Dockerfile")
+# The pinned image is in build/release/Dockerfile, where Dependabot sees it.
+image=$(sed -n 's/^FROM //p' "$(dirname "$0")/../release/Dockerfile")
 ldflags="-s -w -X github.com/roburns/urfluency-cli/internal/cli.Version=$version"
 pkg=${PACKAGE:-./cmd/urfluency}
 mkdir -p "$out"

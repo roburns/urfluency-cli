@@ -9,7 +9,7 @@ not have to write it yourself: detection is Go code for every language, and
 if you would rather not, say so below. A proposal with good examples may be
 picked up by someone else, with you credited; it is not a promise that it
 will be. See
-[CONTRIBUTING.md](https://github.com/roburns/urfluency-cli/blob/main/CONTRIBUTING.md) for the standard a check must
+[CONTRIBUTING.md](https://github.com/roburns/urfluency-cli/blob/main/docs/CONTRIBUTING.md) for the standard a check must
 meet and how it reaches ratings.
 
 **Language, and framework if any:**

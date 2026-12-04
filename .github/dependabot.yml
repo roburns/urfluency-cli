@@ -36,7 +36,7 @@ updates:
 
   # staticcheck and govulncheck, pinned as tools so CI and Dependabot agree.
   - package-ecosystem: gomod
-    directory: /tools
+    directory: /build/tools
     schedule:
       interval: weekly
     cooldown:
@@ -47,7 +47,7 @@ updates:
 
   # The Go and Alpine image Linux release builds run in.
   - package-ecosystem: docker
-    directory: /scripts/release
+    directory: /build/release
     schedule:
       interval: weekly
     cooldown:

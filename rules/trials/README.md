@@ -23,4 +23,4 @@ go run ./cmd/ruletrial -cli ./urfluency rules/trials/<rule-id>.txt
 ```
 
 The Rule trial workflow runs the same on every pull request that adds or
-changes a list. See [CONTRIBUTING.md](../../CONTRIBUTING.md).
+changes a list. See [CONTRIBUTING.md](../../docs/CONTRIBUTING.md).

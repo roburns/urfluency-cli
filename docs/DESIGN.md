@@ -643,8 +643,8 @@ these signals.
 Some prompting skills need reading, not counting: whether intent was clear,
 whether the right context was given, whether the user managed the agent well. A
 deep review asks a model to judge them with the rubric in
-[`internal/review/prompt.md`](internal/review/prompt.md), returning JSON that
-matches [`internal/review/schema.json`](internal/review/schema.json).
+[`references/deep-review/prompt.md`](../references/deep-review/prompt.md), returning JSON that
+matches [`references/deep-review/schema.json`](../references/deep-review/schema.json).
 
 - **Division of labor.** urFluency measures outcomes (checks run, corrections,
   findings on agent-written lines) and code quality itself, and hands them to the
@@ -681,8 +681,8 @@ matches [`internal/review/schema.json`](internal/review/schema.json).
 Static rules cover idioms, type safety, error handling, reliability, and security.
 Design choices, test quality, and production practices need reading. A design
 review asks a model to judge them per technology with the rubric in
-[`internal/review/design.md`](internal/review/design.md), returning JSON that
-matches [`internal/review/design.schema.json`](internal/review/design.schema.json).
+[`references/deep-review/design.md`](../references/deep-review/design.md), returning JSON that
+matches [`references/deep-review/design.schema.json`](../references/deep-review/design.schema.json).
 
 - **Authored code only.** Excerpts are labeled by authorship (sessions and commit
   trailers). The model judges only lines the user wrote without an agent; accepted

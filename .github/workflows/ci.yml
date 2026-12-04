@@ -29,9 +29,9 @@ jobs:
         run: go vet ./...
       - name: Test with the race detector
         run: go test -race -count=1 ./...
-      # The tools are pinned in tools/go.mod, where Dependabot updates them.
+      # The tools are pinned in build/tools/go.mod, where Dependabot updates them.
       - name: Build the check tools
-        run: go -C tools build -o "$RUNNER_TEMP/bin/" honnef.co/go/tools/cmd/staticcheck golang.org/x/vuln/cmd/govulncheck
+        run: go -C build/tools build -o "$RUNNER_TEMP/bin/" honnef.co/go/tools/cmd/staticcheck golang.org/x/vuln/cmd/govulncheck
       - name: Staticcheck
         run: '"$RUNNER_TEMP/bin/staticcheck" ./...'
       - name: Vulnerabilities

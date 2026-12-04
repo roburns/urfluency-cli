@@ -5,7 +5,7 @@
 
 # Build and analysis output
 /bin/
-/tools/bin/
+/build/tools/bin/
 /dist/
 /urfluency
 *.test

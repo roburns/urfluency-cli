@@ -186,7 +186,7 @@ it has been measured. The steps, and who does each:
    language, each at a full commit ID: at least three widely used,
    well-maintained ones (`well-known`) and three tutorials, course projects,
    or first applications (`learner`), up to 30 in all.
-   [rules/trials/README.md](rules/trials/README.md) has the format. Then:
+   [rules/trials/README.md](../rules/trials/README.md) has the format. Then:
 
    ```sh
    go build -o urfluency ./cmd/urfluency
@@ -266,13 +266,13 @@ URFLUENCY_LEXER_CORPUS=~/src go test ./safety -run TestLexersAgainstParsers -v
 ```
 
 Keep the change focused on one check or one fix. Follow the conventions in
-[PROJECT_CONTEXT.md](PROJECT_CONTEXT.md): errors are wrapped and returned,
+[PROJECT_CONTEXT.md](../references/PROJECT_CONTEXT.md): errors are wrapped and returned,
 tests are table-driven, and test fixtures are synthetic. New dependencies need
 a stated reason.
 
 ## Contribution terms
 
-The CLI is released under [FSL-1.1-MIT](LICENSE.md), and RB Creations also
+The CLI is released under [FSL-1.1-MIT](../LICENSE.md), and RB Creations also
 ships it inside urFluency's official build and services. A license from you
 on FSL terms alone would not clearly allow that, so contributions are
 accepted on the terms below. They follow the usual shape of a contributor
@@ -291,7 +291,7 @@ material) to this repository, you agree that:
    worldwide, non-exclusive, royalty-free, irrevocable license to use, copy,
    modify, publish, and distribute your contribution and works based on it,
    and to sublicense those rights, under any license terms. This covers
-   releasing it under FSL-1.1-MIT and later MIT, as [LICENSE.md](LICENSE.md)
+   releasing it under FSL-1.1-MIT and later MIT, as [LICENSE.md](../LICENSE.md)
    describes, and including it in urFluency's products.
 4. **Patent license.** You grant RB Creations, and everyone who receives the
    software from it, a perpetual, worldwide, non-exclusive, royalty-free,

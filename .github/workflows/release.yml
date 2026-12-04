@@ -43,7 +43,7 @@ jobs:
             exit 1
           fi
           tag="v$VERSION"
-          scripts/release-notes.sh "$tag" >/dev/null
+          build/scripts/release-notes.sh "$tag" >/dev/null
           if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" >/dev/null 2>&1; then
             echo "$tag already exists." >&2
             exit 1
@@ -84,7 +84,7 @@ jobs:
             echo "Release tags must look like v0.2.14." >&2
             exit 1
           fi
-          scripts/release-notes.sh "$GITHUB_REF_NAME" >/dev/null
+          build/scripts/release-notes.sh "$GITHUB_REF_NAME" >/dev/null
           ci=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/check-runs?check_name=check" \
             --jq '[.check_runs[] | select(.app.slug == "github-actions")] | sort_by(.completed_at) | last | .conclusion')
           if [ "$ci" != success ]; then
@@ -134,14 +134,14 @@ jobs:
         env:
           PACKAGE: ./engine/cmd/urfluency
           EXPECT_ENGINE: official
-        run: scripts/build-release.sh "${GITHUB_REF_NAME#v}" dist
+        run: build/scripts/build-release.sh "${GITHUB_REF_NAME#v}" dist
       - name: Build the Apple silicon archive
         if: matrix.os == 'macos-15-intel'
         env:
           PACKAGE: ./engine/cmd/urfluency
           EXPECT_ENGINE: official
           GOARCH: arm64
-        run: scripts/build-release.sh "${GITHUB_REF_NAME#v}" dist
+        run: build/scripts/build-release.sh "${GITHUB_REF_NAME#v}" dist
       - name: Upload archive
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -181,8 +181,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          scripts/release-notes.sh "$GITHUB_REF_NAME" > dist/notes.md
-          cp RELEASE_NOTES.md dist/
+          build/scripts/release-notes.sh "$GITHUB_REF_NAME" > dist/notes.md
+          cp docs/RELEASE_NOTES.md dist/
           cd dist
           sha256sum -- *.tar.gz > checksums.txt
           gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag \
@@ -219,7 +219,7 @@ jobs:
         if: env.TAP_TOKEN != ''
         run: |
           version="${GITHUB_REF_NAME#v}"
-          scripts/render-formula.sh "$version" dist > urfluency.rb
+          build/scripts/render-formula.sh "$version" dist > urfluency.rb
           git clone --depth 1 "https://x-access-token:${TAP_TOKEN}@github.com/roburns/homebrew-tap.git" tap
           mkdir -p tap/Formula
           cp urfluency.rb tap/Formula/urfluency.rb
