@@ -1,6 +1,6 @@
 #!/bin/sh
 # Renders the Homebrew formula from release archives:
-# build/scripts/render-formula.sh VERSION ARCHIVE_DIR > urfluency.rb
+# tooling/scripts/render-formula.sh VERSION ARCHIVE_DIR > urfluency.rb
 set -eu
 version=$1
 dir=$2

@@ -1,6 +1,6 @@
 #!/bin/sh
 # Prints one release's notes from docs/RELEASE_NOTES.md, without its heading:
-# build/scripts/release-notes.sh vX.Y.Z [FILE] > notes.md
+# tooling/scripts/release-notes.sh vX.Y.Z [FILE] > notes.md
 # Fails when the release has no section, its heading has no date, or a change
 # does not start with New:, Improved:, Fixed:, or Security:.
 set -eu
