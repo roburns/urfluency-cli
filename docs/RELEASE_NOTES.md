@@ -9,6 +9,13 @@ sums up the release in one line. Each change is a bullet that starts with
 `New:`, `Improved:`, `Fixed:`, or `Security:`, written for people who use the
 CLI rather than for people who work on it.
 
+## v1.10.2 (2026-12-05)
+
+Nothing changes in scans, scores, or installs. This release tidies the source for people who read it or build on it.
+
+- Improved: The Go packages that other programs import moved into a pkg folder. A program that imports one changes github.com/roburns/urfluency-cli/NAME to github.com/roburns/urfluency-cli/pkg/NAME. Homebrew and download installs are unchanged.
+- Improved: The repository's documents moved into docs and references folders and its build files into tooling, so the README sits under far fewer entries on GitHub. DESIGN.md, CONTRIBUTING.md, and these release notes are now under docs.
+
 ## v1.10.1 (2026-11-30)
 
 - Security: urfluency check no longer treats everything in a test or example folder as harmless. A reverse shell, or code that is decoded or fetched and then run, keeps its full severity there when it would run: a command in a script, text passed to a shell or to a call such as os.system, child_process.exec, Runtime.exec, or Command::new("sh"), or text the file assigns or writes to a file and then runs. This covers every language the CLI rates: Go, Python, JavaScript, TypeScript, Rust, C, C++, C#, Java, Kotlin, PHP, Ruby, Swift, Dart, shell, and PowerShell. Before, such code was a minor note and the repository could read "No indicators found".
