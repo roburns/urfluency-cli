@@ -15,8 +15,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/roburns/urfluency-cli/career"
 	"github.com/roburns/urfluency-cli/internal/testutil"
+	"github.com/roburns/urfluency-cli/pkg/career"
 )
 
 // fakeCareerEngine stands in for the private engine.

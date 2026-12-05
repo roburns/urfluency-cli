@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/roburns/urfluency-cli/analysis"
+	"github.com/roburns/urfluency-cli/pkg/analysis"
 )
 
 // Persona describes the work the ratings show: the strongest areas, the role

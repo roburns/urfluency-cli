@@ -10,7 +10,7 @@ on:
       - go.mod
       - go.sum
       - third_party/**
-      - parsing/**
+      - pkg/parsing/**
 
 permissions:
   contents: read
@@ -31,4 +31,4 @@ jobs:
         with:
           go-version-file: go.mod
       - name: Parser and analyzer tests with AddressSanitizer
-        run: go test -asan -count=1 ./parsing ./analyzers/... ./vulns
+        run: go test -asan -count=1 ./pkg/parsing ./pkg/analyzers/... ./pkg/vulns

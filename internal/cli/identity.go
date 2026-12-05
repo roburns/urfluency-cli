@@ -8,8 +8,8 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/roburns/urfluency-cli/gitdata"
 	"github.com/roburns/urfluency-cli/internal/identity"
+	"github.com/roburns/urfluency-cli/pkg/gitdata"
 )
 
 // detectIdentity works out the user's commit addresses across the repositories.

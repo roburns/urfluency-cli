@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/roburns/urfluency-cli/parsing"
+	"github.com/roburns/urfluency-cli/pkg/parsing"
 )
 
 // The tree shows what a check matches on: node kinds, field names, quoted

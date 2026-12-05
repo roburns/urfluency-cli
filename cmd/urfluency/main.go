@@ -2,6 +2,6 @@
 // rules in this repository.
 package main
 
-import "github.com/roburns/urfluency-cli/launch"
+import "github.com/roburns/urfluency-cli/pkg/launch"
 
 func main() { launch.Main() }

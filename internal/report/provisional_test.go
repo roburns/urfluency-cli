@@ -7,9 +7,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/roburns/urfluency-cli/analysis"
-	"github.com/roburns/urfluency-cli/facts"
-	"github.com/roburns/urfluency-cli/rules"
+	"github.com/roburns/urfluency-cli/pkg/analysis"
+	"github.com/roburns/urfluency-cli/pkg/facts"
+	"github.com/roburns/urfluency-cli/pkg/rules"
 )
 
 // What a provisional rule finds is listed in the language's report and

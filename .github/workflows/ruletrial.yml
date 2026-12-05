@@ -1,7 +1,7 @@
 name: Rule trial
 
 # Tries a check on the public repositories its author chose. A pull request
-# that adds or changes rules/trials/<rule-id>.txt gets a report in this run's
+# that adds or changes pkg/rules/trials/<rule-id>.txt gets a report in this run's
 # summary: how often the rule fires on well-known and on learner projects,
 # with a link to each hit (CONTRIBUTING.md). The job reports and does not
 # judge; it fails only when a list is malformed or a repository cannot be
@@ -12,7 +12,7 @@ name: Rule trial
 on:
   pull_request:
     paths:
-      - "rules/trials/**"
+      - "pkg/rules/trials/**"
 
 permissions:
   contents: read
@@ -42,13 +42,13 @@ jobs:
           tried=0
           while IFS= read -r file; do
             # Names come from the pull request, so only the expected shape runs.
-            if [[ ! "$file" =~ ^rules/trials/[a-z0-9][a-z0-9.-]*\.txt$ ]]; then
-              echo "skipping $file: not rules/trials/<rule-id>.txt"
+            if [[ ! "$file" =~ ^pkg/rules/trials/[a-z0-9][a-z0-9.-]*\.txt$ ]]; then
+              echo "skipping $file: not pkg/rules/trials/<rule-id>.txt"
               continue
             fi
             echo "trying $file"
             "$RUNNER_TEMP/ruletrial" -cli "$RUNNER_TEMP/urfluency" -cache "$RUNNER_TEMP/corpus" "$file" > "$RUNNER_TEMP/report.md"
             { echo "# Trial of \`$file\`"; echo; cat "$RUNNER_TEMP/report.md"; } >> "$GITHUB_STEP_SUMMARY"
             tried=$((tried + 1))
-          done < <(git diff --name-only --diff-filter=AM "$BASE" HEAD -- rules/trials/)
+          done < <(git diff --name-only --diff-filter=AM "$BASE" HEAD -- pkg/rules/trials/)
           echo "lists tried: $tried"

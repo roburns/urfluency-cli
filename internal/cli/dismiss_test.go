@@ -4,7 +4,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
-	"github.com/roburns/urfluency-cli/rules"
+	"github.com/roburns/urfluency-cli/pkg/rules"
 	"os"
 	"path/filepath"
 	"strings"

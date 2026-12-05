@@ -3,7 +3,7 @@ package cli
 import (
 	"testing"
 
-	"github.com/roburns/urfluency-cli/analysis"
+	"github.com/roburns/urfluency-cli/pkg/analysis"
 )
 
 // TestAnalyzersClaimDistinctExtensions checks that, with every analyzer the CLI

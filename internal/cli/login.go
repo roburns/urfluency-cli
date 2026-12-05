@@ -20,7 +20,7 @@ import (
 	"strings"
 	"time"
 
-	loginbody "github.com/roburns/urfluency-cli/login"
+	loginbody "github.com/roburns/urfluency-cli/pkg/login"
 )
 
 // `urfluency login` signs in like gcloud: it opens the website, the user

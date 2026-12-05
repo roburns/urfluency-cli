@@ -99,7 +99,7 @@ operated, not by CLI versus website.
   Keeping the scoring formula public follows the honest-provenance principle.
 - **Shared code.** `urfluency-app` imports the public module at a pinned version, so
   the hosted scanner and the CLI run identical detection. The shared packages are public
-  top-level packages (`rules`, `analysis`, `analyzers/*`, `parsing`, `gitdata`, and
+  packages under `pkg/` (`rules`, `analysis`, `analyzers/*`, `parsing`, `gitdata`, and
   `gates`), moved out of `internal/` on 2026-10-27, and `upload`, the upload
   contract (2026-10-27); then `score`, which rates a whole repository for its
   badges, and `safety`, the scanner engine (2026-10-28).
@@ -813,7 +813,7 @@ results are fast, repeatable, and never leave the machine:
 - **Testing** (built): owned test lines per owned code line, per language; and the
   share of code-changing commits (10 or more added code lines) that also change
   tests, split by AI-marked commits. Test files follow each language's conventions
-  (`analysis/testpath.go`).
+  (`pkg/analysis/testpath.go`).
 - **Production practices** (built): in repositories where the user owns lines of
   the CI configuration, which practices it runs (tests, lint, format, type checks,
   security scanning), including those delegated to the Makefile or `package.json`.
@@ -1014,11 +1014,11 @@ before urFluency has decided that it should move ratings.
   the safety verdict, which is shown for other people's repositories and has
   no place for a finding that does not count. A test fails if one is
   provisional; the safety package's own rules have no such state.
-- **Listed when scored.** `rules/scored.txt` lists every rule that counts,
+- **Listed when scored.** `pkg/rules/scored.txt` lists every rule that counts,
   and a test fails when a rule is neither provisional nor listed. Promotion
   is therefore a visible change to that file.
 - **Tried on repositories its author chose.** A provisional rule has
-  `rules/trials/<rule-id>.txt`: public GitHub repositories at full commit
+  `pkg/rules/trials/<rule-id>.txt`: public GitHub repositories at full commit
   IDs, at least three well-known and three learner ones. `cmd/ruletrial`
   scans them and reports the rule's hits per tier with a link to each, and
   the Rule trial workflow runs it on pull requests that change a list, with
@@ -1177,18 +1177,18 @@ documentation. Dependency folders committed to the repository are read,
 softened one level; installed ones are not.
 
 In a test or example file a match is judged by how it is used
-(`safety/testuse.go`), in every language the CLI rates. It keeps its severity
+(`pkg/safety/testuse.go`), in every language the CLI rates. It keeps its severity
 only when the behavior has no innocent use (a reverse shell, or code that is
 decoded or fetched and then run), it is code that runs when the file does and
 not text the file only holds, and it is not aimed at a placeholder address.
 Anything else there is a note, and its reason says how the text is used. A
 scanner's own tests hold attack strings as data; an attacker's test has to run
 them. Telling the two apart needs each language's strings and comments, which
-the check reads with lexers of its own (`safety/regions*.go`) and not with the
+the check reads with lexers of its own (`pkg/safety/regions*.go`) and not with the
 tree-sitter parsers, because it runs in the process that holds a hosted scan's
 token. Three tests keep the lexers honest: `TestLexersAgainstParsers` compares
 them with the real parsers on a folder of real source, the labelled cases in
-`safety/testuse_test.go` list what must stay a note and what must never
+`pkg/safety/testuse_test.go` list what must stay a note and what must never
 become one, and `FuzzTestFiles` feeds them arbitrary bytes. Each finding's
 `where` says whether it is in tests, examples, CI, or a container build, so a
 report can show those apart from the project's own code.

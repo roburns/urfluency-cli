@@ -5,7 +5,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/roburns/urfluency-cli/analysis"
+	"github.com/roburns/urfluency-cli/pkg/analysis"
 )
 
 // Platform is how much the user worked with one platform, such as AWS or

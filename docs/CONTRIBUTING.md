@@ -52,17 +52,17 @@ A check is three small pieces, in the same places for every language:
 
 | Piece | File | What it holds |
 | --- | --- | --- |
-| The rule | `rules/<language>.go` | The ID, category, title, and the `Why` and `Focus` texts people read in their report. Strengths (the `idiom` and `construct` categories) have no `Focus` |
-| The detection | `analyzers/<language>/` | Go code that reports a finding with the rule's ID at each place it applies |
-| The tests | `analyzers/<language>/*_test.go` | Source that must be flagged, and look-alikes that must not |
+| The rule | `pkg/rules/<language>.go` | The ID, category, title, and the `Why` and `Focus` texts people read in their report. Strengths (the `idiom` and `construct` categories) have no `Focus` |
+| The detection | `pkg/analyzers/<language>/` | Go code that reports a finding with the rule's ID at each place it applies |
+| The tests | `pkg/analyzers/<language>/*_test.go` | Source that must be flagged, and look-alikes that must not |
 
 The folders are `c`, `cpp`, `csharp`, `dart`, `golang`, `java`, `javascript`
 (which also holds TypeScript), `kotlin`, `php`, `powershell`, `python`,
 `ruby`, `rust`, `shell`, and `swift`.
 
-Go is the one language analyzed differently: `analyzers/golang` uses Go's
+Go is the one language analyzed differently: `pkg/analyzers/golang` uses Go's
 own parser (`go/ast`). Every other language is parsed with tree-sitter
-through the shared `parsing` package, and `analyzers/python` is the
+through the shared `parsing` package, and `pkg/analyzers/python` is the
 reference to copy from.
 
 Analyzers parse code and never run it. They read only the files they are
@@ -95,7 +95,7 @@ children. Quoted kinds are keywords and operators. So the target is a
 `integer`, as an operand. Print the look-alikes too (`a is None`, `a == 1`)
 to see what tells them apart.
 
-**2. Add the rule** to `rules/python.go`. A new rule also sets
+**2. Add the rule** to `pkg/rules/python.go`. A new rule also sets
 `Provisional: true`; this one is older and already counts.
 
 ```go
@@ -109,7 +109,7 @@ Rule{
 },
 ```
 
-**3. Add the detection** to `analyzers/python/python.go`. The analyzer
+**3. Add the detection** to `pkg/analyzers/python/python.go`. The analyzer
 visits every node; you add a case for the kind you found and report the rule:
 
 ```go
@@ -128,7 +128,7 @@ case "comparison_operator":
 checks. `None`, `True`, and `False` are not in `literalKinds`, which is how
 the look-alike `a is None` is left alone.
 
-**4. Add a test** to the table in `analyzers/python/python_test.go`: source
+**4. Add a test** to the table in `pkg/analyzers/python/python_test.go`: source
 with the target and the look-alikes, and the findings expected as
 `rule:line`.
 
@@ -148,7 +148,7 @@ Two findings, for `is 1` and `is not "x"`; none for `is None` or `is True`.
 **5. Run the tests.**
 
 ```sh
-go test ./rules ./analyzers/python
+go test ./pkg/rules ./pkg/analyzers/python
 ```
 
 **6. Try it on real projects**, as step 3 of
@@ -179,18 +179,18 @@ it has been measured. The steps, and who does each:
    its source, a flagged and a corrected example, and the look-alikes. We
    agree on it, or say why not, before you write anything.
 2. **Write it (you).** Add the rule with `Provisional: true`, the detection,
-   and tests. Leave `rules/scored.txt` alone: a test fails if a new rule is
+   and tests. Leave `pkg/rules/scored.txt` alone: a test fails if a new rule is
    neither provisional nor listed there, and only maintainers add to it.
 3. **Try it on real code (you).** You choose the repositories. Add
-   `rules/trials/<rule-id>.txt` listing public GitHub projects in the
+   `pkg/rules/trials/<rule-id>.txt` listing public GitHub projects in the
    language, each at a full commit ID: at least three widely used,
    well-maintained ones (`well-known`) and three tutorials, course projects,
    or first applications (`learner`), up to 30 in all.
-   [rules/trials/README.md](../rules/trials/README.md) has the format. Then:
+   [pkg/rules/trials/README.md](../pkg/rules/trials/README.md) has the format. Then:
 
    ```sh
    go build -o urfluency ./cmd/urfluency
-   go run ./cmd/ruletrial -cli ./urfluency rules/trials/<rule-id>.txt
+   go run ./cmd/ruletrial -cli ./urfluency pkg/rules/trials/<rule-id>.txt
    ```
 
    The report counts the check's hits per tier and links each one. Read
@@ -219,7 +219,7 @@ it has been measured. The steps, and who does each:
    about it is uploaded.
 8. **Promote (maintainers).** After a release as provisional with no false
    alarms reported, a maintainer removes `Provisional`, adds the rule to
-   `rules/scored.txt`, and the next release counts it. The release notes
+   `pkg/rules/scored.txt`, and the next release counts it. The release notes
    name you as its author unless you ask us not to.
 
 A check that cannot pass triage is closed with the hits that decided it, so
@@ -262,7 +262,7 @@ small lexers. After changing one, compare them with the real parsers on a
 folder of repositories you have cloned:
 
 ```sh
-URFLUENCY_LEXER_CORPUS=~/src go test ./safety -run TestLexersAgainstParsers -v
+URFLUENCY_LEXER_CORPUS=~/src go test ./pkg/safety -run TestLexersAgainstParsers -v
 ```
 
 Keep the change focused on one check or one fix. Follow the conventions in

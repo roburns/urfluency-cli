@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/roburns/urfluency-cli/gates"
+	"github.com/roburns/urfluency-cli/pkg/gates"
 )
 
 // copilotSession is the part of a VS Code chat session urFluency reads.

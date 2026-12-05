@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/roburns/urfluency-cli/vulns"
+	"github.com/roburns/urfluency-cli/pkg/vulns"
 )
 
 // Vulnerabilities are known vulnerabilities in the scanned projects' locked

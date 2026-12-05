@@ -10,7 +10,7 @@ import (
 	"testing"
 
 	"github.com/roburns/urfluency-cli/internal/testutil"
-	"github.com/roburns/urfluency-cli/upload"
+	"github.com/roburns/urfluency-cli/pkg/upload"
 )
 
 // attest asks GitHub for a token for the API's audience and sends the

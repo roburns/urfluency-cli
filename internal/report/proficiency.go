@@ -6,8 +6,8 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/roburns/urfluency-cli/analysis"
-	"github.com/roburns/urfluency-cli/rules"
+	"github.com/roburns/urfluency-cli/pkg/analysis"
+	"github.com/roburns/urfluency-cli/pkg/rules"
 )
 
 // ProficiencyModel versions the scoring below. Its constants are reasoned

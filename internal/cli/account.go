@@ -18,7 +18,7 @@ import (
 	"time"
 
 	"github.com/roburns/urfluency-cli/internal/report"
-	"github.com/roburns/urfluency-cli/upload"
+	"github.com/roburns/urfluency-cli/pkg/upload"
 )
 
 // Uploading is optional and never part of a scan. `urfluency login` links the

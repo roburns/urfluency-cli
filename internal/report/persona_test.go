@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/roburns/urfluency-cli/analysis"
-	"github.com/roburns/urfluency-cli/upload"
+	"github.com/roburns/urfluency-cli/pkg/analysis"
+	"github.com/roburns/urfluency-cli/pkg/upload"
 )
 
 func TestBuildPersona(t *testing.T) {

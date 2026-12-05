@@ -17,7 +17,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/roburns/urfluency-cli/career"
+	"github.com/roburns/urfluency-cli/pkg/career"
 )
 
 // The map and review pages are served by the CLI on 127.0.0.1, so the
