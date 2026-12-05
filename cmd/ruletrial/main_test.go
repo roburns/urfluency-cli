@@ -43,7 +43,7 @@ func TestReadCorpus(t *testing.T) {
 }
 
 func TestRuleIDs(t *testing.T) {
-	if ids, err := ruleIDs("", "rules/trials/go.some-check.txt"); err != nil || len(ids) != 1 || ids[0] != "go.some-check" {
+	if ids, err := ruleIDs("", "pkg/rules/trials/go.some-check.txt"); err != nil || len(ids) != 1 || ids[0] != "go.some-check" {
 		t.Errorf("from the file name: %v, %v", ids, err)
 	}
 	if ids, err := ruleIDs("py.b, go.a,go.a", "x.txt"); err != nil || strings.Join(ids, " ") != "go.a py.b" {

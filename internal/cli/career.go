@@ -20,8 +20,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/roburns/urfluency-cli/career"
-	"github.com/roburns/urfluency-cli/gitdata"
+	"github.com/roburns/urfluency-cli/pkg/career"
+	"github.com/roburns/urfluency-cli/pkg/gitdata"
 )
 
 // `urfluency career` turns the user's own Git history into LinkedIn and resume

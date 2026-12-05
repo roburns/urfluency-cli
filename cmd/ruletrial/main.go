@@ -4,7 +4,7 @@
 // on well-known projects and more on learner ones (CONTRIBUTING.md).
 //
 //	go build -o urfluency ./cmd/urfluency
-//	go run ./cmd/ruletrial -cli ./urfluency rules/trials/go.some-check.txt
+//	go run ./cmd/ruletrial -cli ./urfluency pkg/rules/trials/go.some-check.txt
 //
 // The file lists one repository per line: its tier (well-known or learner),
 // owner/name on GitHub, and a full commit ID, so a trial can be repeated on

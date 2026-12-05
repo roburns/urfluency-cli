@@ -17,13 +17,13 @@ import (
 	"strings"
 	"time"
 
-	"github.com/roburns/urfluency-cli/analysis"
-	"github.com/roburns/urfluency-cli/facts"
-	"github.com/roburns/urfluency-cli/gitdata"
 	"github.com/roburns/urfluency-cli/internal/report"
 	"github.com/roburns/urfluency-cli/internal/sessions"
+	"github.com/roburns/urfluency-cli/pkg/analysis"
+	"github.com/roburns/urfluency-cli/pkg/facts"
+	"github.com/roburns/urfluency-cli/pkg/gitdata"
 
-	_ "github.com/roburns/urfluency-cli/analyzers/all" // every analyzer
+	_ "github.com/roburns/urfluency-cli/pkg/analyzers/all" // every analyzer
 )
 
 // Version is set at build time with -ldflags "-X .../internal/cli.Version=...".

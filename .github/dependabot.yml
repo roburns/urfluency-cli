@@ -6,7 +6,7 @@
 #
 # Not covered: the Swift grammar is vendored under third_party/tree-sitter-swift
 # and updated by hand, as its README describes. Test lockfiles under
-# vulns/testdata pin vulnerable versions on purpose; Dependabot does not update
+# pkg/vulns/testdata pin vulnerable versions on purpose; Dependabot does not update
 # them, but alerts about them are dismissed in the repository's settings.
 version: 2
 updates:

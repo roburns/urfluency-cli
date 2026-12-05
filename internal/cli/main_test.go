@@ -6,7 +6,7 @@ import (
 	"os"
 	"testing"
 
-	"github.com/roburns/urfluency-cli/vulns"
+	"github.com/roburns/urfluency-cli/pkg/vulns"
 )
 
 // TestMain keeps tests away from the developer's saved settings, cache, and

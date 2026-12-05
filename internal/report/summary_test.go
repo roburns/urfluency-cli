@@ -5,9 +5,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/roburns/urfluency-cli/analysis"
+	"github.com/roburns/urfluency-cli/pkg/analysis"
 
-	_ "github.com/roburns/urfluency-cli/analyzers/python"
+	_ "github.com/roburns/urfluency-cli/pkg/analyzers/python"
 )
 
 func TestSummarize(t *testing.T) {

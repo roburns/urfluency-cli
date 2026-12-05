@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/roburns/urfluency-cli/safety"
+	"github.com/roburns/urfluency-cli/pkg/safety"
 )
 
 // note is a minor note: low severity with low confidence.

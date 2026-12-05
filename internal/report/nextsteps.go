@@ -6,8 +6,8 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/roburns/urfluency-cli/gates"
-	"github.com/roburns/urfluency-cli/rules"
+	"github.com/roburns/urfluency-cli/pkg/gates"
+	"github.com/roburns/urfluency-cli/pkg/rules"
 )
 
 // Step is one change that would raise a rating, with the rating the scoring

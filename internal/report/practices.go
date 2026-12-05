@@ -5,8 +5,8 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/roburns/urfluency-cli/analysis"
-	"github.com/roburns/urfluency-cli/gates"
+	"github.com/roburns/urfluency-cli/pkg/analysis"
+	"github.com/roburns/urfluency-cli/pkg/gates"
 )
 
 // Practices are engineering habits measured from code and history. They are

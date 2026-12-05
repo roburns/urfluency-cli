@@ -7,9 +7,9 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/roburns/urfluency-cli/analysis"
-	"github.com/roburns/urfluency-cli/facts"
-	"github.com/roburns/urfluency-cli/rules"
+	"github.com/roburns/urfluency-cli/pkg/analysis"
+	"github.com/roburns/urfluency-cli/pkg/facts"
+	"github.com/roburns/urfluency-cli/pkg/rules"
 )
 
 // Summary answers whether the user is proficient: ratings for every area the

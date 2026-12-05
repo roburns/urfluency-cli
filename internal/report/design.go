@@ -5,7 +5,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/roburns/urfluency-cli/analysis"
+	"github.com/roburns/urfluency-cli/pkg/analysis"
 )
 
 // DesignArea is one kind of system the user builds, such as cloud services or

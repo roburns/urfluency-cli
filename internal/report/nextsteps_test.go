@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/roburns/urfluency-cli/analysis"
-	"github.com/roburns/urfluency-cli/gates"
+	"github.com/roburns/urfluency-cli/pkg/analysis"
+	"github.com/roburns/urfluency-cli/pkg/gates"
 )
 
 // findings returns n findings of rule in distinct files.

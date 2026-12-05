@@ -10,10 +10,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/roburns/urfluency-cli/analysis"
-	"github.com/roburns/urfluency-cli/facts"
 	"github.com/roburns/urfluency-cli/internal/report"
-	"github.com/roburns/urfluency-cli/vulns"
+	"github.com/roburns/urfluency-cli/pkg/analysis"
+	"github.com/roburns/urfluency-cli/pkg/facts"
+	"github.com/roburns/urfluency-cli/pkg/vulns"
 )
 
 // fakeChecker finds every package of one name vulnerable.

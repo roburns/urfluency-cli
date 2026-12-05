@@ -12,7 +12,7 @@ import (
 	"strings"
 
 	"github.com/roburns/urfluency-cli/internal/report"
-	"github.com/roburns/urfluency-cli/safety"
+	"github.com/roburns/urfluency-cli/pkg/safety"
 )
 
 // check scans a repository for signs of malicious behavior before it is run.

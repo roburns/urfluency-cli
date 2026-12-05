@@ -5,9 +5,9 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/roburns/urfluency-cli/gates"
+	"github.com/roburns/urfluency-cli/pkg/gates"
 
-	"github.com/roburns/urfluency-cli/analysis"
+	"github.com/roburns/urfluency-cli/pkg/analysis"
 )
 
 // AIEngineering answers one question: does the user's agent-assisted work hold up

@@ -3,10 +3,10 @@ package report
 import (
 	"testing"
 
-	"github.com/roburns/urfluency-cli/analysis"
-	"github.com/roburns/urfluency-cli/rules"
+	"github.com/roburns/urfluency-cli/pkg/analysis"
+	"github.com/roburns/urfluency-cli/pkg/rules"
 
-	_ "github.com/roburns/urfluency-cli/analyzers/golang"
+	_ "github.com/roburns/urfluency-cli/pkg/analyzers/golang"
 )
 
 func goIdioms() map[string]analysis.IdiomUse {

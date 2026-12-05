@@ -14,8 +14,8 @@ import (
 	"time"
 
 	"github.com/roburns/urfluency-cli/internal/report"
-	"github.com/roburns/urfluency-cli/safety"
-	"github.com/roburns/urfluency-cli/vulns"
+	"github.com/roburns/urfluency-cli/pkg/safety"
+	"github.com/roburns/urfluency-cli/pkg/vulns"
 )
 
 // Dependency checks look up each project's locked package versions in OSV.

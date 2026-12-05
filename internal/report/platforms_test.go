@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/roburns/urfluency-cli/analysis"
+	"github.com/roburns/urfluency-cli/pkg/analysis"
 )
 
 func TestBuildPlatforms(t *testing.T) {

@@ -19,7 +19,7 @@ import (
 
 	ts "github.com/tree-sitter/go-tree-sitter"
 
-	"github.com/roburns/urfluency-cli/parsing"
+	"github.com/roburns/urfluency-cli/pkg/parsing"
 )
 
 var grammars = map[string]parsing.Grammar{
