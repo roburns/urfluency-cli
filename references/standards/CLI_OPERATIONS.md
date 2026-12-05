@@ -7,7 +7,7 @@ local or remote command-line tools. Classify a command by its actual effects, in
 and outputs, not its name. A list/get/show command is not automatically safe, and a
 successful dry run is not approval to execute a change.
 
-Use [filesystem safeguards](../AGENTS.md#mandatory-filesystem-safety),
+Use [filesystem safeguards](../../AGENTS.md#mandatory-filesystem-safety),
 [security guidance](SECURITY.md), and project context together. Existing explicit
 authorization remains valid for the same operation and targets. Auto mode does not
 expand authorization. Neither available credentials nor broad IAM permissions grant

@@ -32,7 +32,7 @@ and read files only. What leaves your machine stays open to inspect: uploads
 hold counts, never code, and `urfluency upload --dry-run` prints exactly what
 would be sent. `urfluency version` names the engine a build runs. Hosted scans beyond the free ones are paid; see
 [pricing](https://urfluency.com/pricing). Documentation:
-[urfluency.com/docs](https://urfluency.com/docs). Design notes: [DESIGN.md](DESIGN.md).
+[urfluency.com/docs](https://urfluency.com/docs). Design notes: [DESIGN.md](docs/DESIGN.md).
 
 ## Install
 
@@ -353,7 +353,7 @@ so urFluency can see which rules people judge wrong and tune them.
 ## Contributing
 
 Reports of wrong findings, fixes, and new checks are welcome; see
-[CONTRIBUTING.md](CONTRIBUTING.md). A new check starts as provisional: your
+[CONTRIBUTING.md](docs/CONTRIBUTING.md). A new check starts as provisional: your
 local report shows what it finds, and it counts toward no score and is never
 uploaded until it has passed urFluency's benchmark.
 

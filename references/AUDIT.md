@@ -2,7 +2,7 @@
 
 Evaluate actual behavior and evidence against the [standards](standards/README.md)
 and the consuming project's context. Following instructions is not proof of quality.
-Apply [agent access safeguards](AGENTS.md#mandatory-filesystem-safety) throughout.
+Apply [agent access safeguards](../AGENTS.md#mandatory-filesystem-safety) throughout.
 An audit authorizes observation, not remediation, execution of untrusted code, secret
 inspection, or production access.
 
@@ -29,7 +29,7 @@ inspection, or production access.
 ## Consistency and drift
 
 Measure drift against the conventions and reference implementations recorded in
-[project context](templates/PROJECT_CONTEXT.md). Without a baseline, report the
+[project context](PROJECT_CONTEXT.md). Without a baseline, report the
 variants observed rather than declaring one correct. Look for:
 
 - Diverged copies: near-duplicate code whose fixes or behavior differ between copies.

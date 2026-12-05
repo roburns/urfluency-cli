@@ -34,7 +34,7 @@ fail safely on missing security settings, and separate development from producti
 
 Use constrained file permissions and atomic operations where data integrity needs
 them. Check canonical containment and avoid check/use races using platform-safe
-file APIs. Apply [agent filesystem safeguards](../AGENTS.md#mandatory-filesystem-safety)
+file APIs. Apply [agent filesystem safeguards](../../AGENTS.md#mandatory-filesystem-safety)
 before inspection or mutation.
 
 Review dependency provenance, necessity, maintenance, lockfiles, and vulnerability
@@ -46,7 +46,7 @@ owner-approved time-bounded exceptions. Do not disable controls to make tests pa
 ## Auto-mode backups and cleanup
 
 Use this procedure when auto mode is explicitly established by the user or trusted
-session settings, subject to [operation approval](../AGENTS.md#mandatory-filesystem-safety).
+session settings, subject to [operation approval](../../AGENTS.md#mandatory-filesystem-safety).
 This is an agent behavior requirement, not an installed backup service or filesystem
 control. Outside auto mode, assess recovery needs according to change risk.
 
