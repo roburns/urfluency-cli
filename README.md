@@ -6,6 +6,12 @@
 [![go: expert 88](https://urfluency.com/badge/repo/roburns/urfluency-cli/go.svg)](https://urfluency.com/badges)
 [![quality gates: expert 100](https://urfluency.com/badge/repo/roburns/urfluency-cli/quality-gates.svg)](https://urfluency.com/badges)
 
+[![CI](https://github.com/roburns/urfluency-cli/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/roburns/urfluency-cli/actions/workflows/ci.yml)
+[![latest release](https://img.shields.io/github/v/release/roburns/urfluency-cli)](https://github.com/roburns/urfluency-cli/releases/latest)
+[![Go version](https://img.shields.io/github/go-mod/go-version/roburns/urfluency-cli?label=go%20version)](go.mod)
+[![license: FSL-1.1-MIT](https://img.shields.io/badge/license-FSL--1.1--MIT-blue)](LICENSE.md)
+[![platform: macOS and Linux](https://img.shields.io/badge/platform-macOS%20%7C%20Linux-lightgrey)](#install)
+
 Rates the code you write, in 16 languages, and how you work with coding agents,
 from your own Git history. It runs on your machine: your code and prompts never
 leave it. It also checks repositories for malicious code before you run them.
