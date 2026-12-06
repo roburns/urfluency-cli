@@ -1,0 +1,35 @@
+#!/bin/sh
+# Before a commit that changes the safety check, fuzzes its language readers
+# and test-file analysis for a short while: arbitrary bytes, as a test file in
+# each language, must never crash or stall a scan (pkg/safety/fuzz_test.go).
+#
+# Turn it on once in a clone:   git config core.hooksPath .githooks
+# Run it by hand:               .githooks/pre-commit --always
+# Fuzz for longer or shorter:   URFLUENCY_FUZZ_SECONDS=60 git commit …
+#
+# It fuzzes the files as they are on disk, not only what is staged. It is a
+# quick check on your own commits; the nightly Fuzz job runs far longer.
+set -eu
+
+if [ "${1:-}" != "--always" ] && ! git diff --cached --name-only --diff-filter=ACMR | grep -q '^pkg/safety/.*\.go$'; then
+	exit 0
+fi
+
+seconds=${URFLUENCY_FUZZ_SECONDS:-20}
+log=$(mktemp)
+trap 'rm -f "$log"' EXIT
+echo "pre-commit: fuzzing the safety check for ${seconds}s (git commit --no-verify skips it)"
+if go test ./pkg/safety/ -run='^$' -fuzz=FuzzTestFiles -fuzztime="${seconds}s" >"$log" 2>&1; then
+	exit 0
+fi
+
+grep -v '^fuzz: elapsed' "$log" | tail -40
+cat <<'MESSAGE'
+
+pre-commit: the fuzzer found an input that breaks the safety check, so this
+commit was stopped. The input is under pkg/safety/testdata/fuzz/, which Git
+ignores: it can hold attack text, so do not commit it. Fix the problem, add
+the case to pkg/safety/testuse_test.go built from fragments like the others, and
+delete the file.
+MESSAGE
+exit 1

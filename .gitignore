@@ -1,0 +1,25 @@
+# Secrets and local configuration
+.env
+.env.*
+*.env
+
+# Build and analysis output
+/bin/
+/tooling/tools/bin/
+/dist/
+/urfluency
+*.test
+coverage.out
+urfluency-report.json
+# Inputs the fuzzer found to break the safety check. They can hold attack
+# text: turn one into a test case built from fragments, never commit it.
+/pkg/safety/testdata/fuzz/
+
+# Editors and OS
+.DS_Store
+.vscode/
+.idea/
+# The private engine and the workspace the release links it with.
+/engine/
+/go.work
+/go.work.sum
