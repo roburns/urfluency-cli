@@ -18,7 +18,7 @@ require (
 	github.com/tree-sitter/tree-sitter-ruby v0.23.1
 	github.com/tree-sitter/tree-sitter-rust v0.24.2
 	github.com/tree-sitter/tree-sitter-typescript v0.23.2
-	github.com/zalando/go-keyring v0.2.8
+	github.com/zalando/go-keyring v0.2.9
 )
 
 require (
